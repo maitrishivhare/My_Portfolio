@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Web Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1A2B3C;
+            --accent: #D4AF37;
+            --secondary: #F5F5F0;
+            --tertiary: #E0D5C7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: var(--secondary);
+            color: var(--primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--secondary);
+            border-bottom: 3px solid var(--primary);
+            z-index: 1000;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::before {
+            content: '→';
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a:hover::before {
+            opacity: 1;
+            left: -25px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            padding: 10rem 4rem 4rem;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: 'DEVELOPER';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 15rem;
+            color: var(--tertiary);
+            z-index: 0;
+            opacity: 0.3;
+            white-space: nowrap;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%); }
+            50% { transform: translate(-50%, -55%); }
+        }
+
+        .hero-content {
+            z-index: 1;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5.5rem;
+            line-height: 0.95;
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+        }
+
+        .accent-text {
+            color: var(--accent);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .skills-preview {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            padding: 0.7rem 1.5rem;
+            background: var(--primary);
+            color: var(--secondary);
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            font-size: 1rem;
+            border: 3px solid var(--primary);
+            transition: all 0.3s ease;
+            animation: fadeIn 1s ease both;
+        }
+
+        .skill-tag:nth-child(1) { animation-delay: 0.5s; }
+        .skill-tag:nth-child(2) { animation-delay: 0.6s; }
+        .skill-tag:nth-child(3) { animation-delay: 0.7s; }
+        .skill-tag:nth-child(4) { animation-delay: 0.8s; }
+        .skill-tag:nth-child(5) { animation-delay: 0.9s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            border: 5px solid var(--primary);
+            box-shadow: 20px 20px 0 var(--accent);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.5s ease;
+        }
+
+        
+        /* About Section */
+        .about {
+            padding: 8rem 4rem;
+            background: var(--primary);
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-number {
+            position: absolute;
+            top: 4rem;
+            right: 4rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.05);
+            line-height: 1;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+            border-left: 8px solid var(--accent);
+            padding-left: 2rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1400px;
+        }
+
+        .about-text {
+            font-size: 1.3rem;
+            line-height: 1.9;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        
+
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        .timeline-description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 8rem 4rem;
+            background: var(--secondary);
+            position: relative;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border: 4px solid var(--primary);
+            padding: 0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 10px 10px 0 var(--accent);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--tertiary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: var(--primary);
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .project-description {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-badge {
+            padding: 0.4rem 1rem;
+            background: var(--tertiary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+        }
+
+        .project-link {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--primary);
+            color: var(--secondary);
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+            border: 3px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 4rem;
+            background: var(--accent);
+            color: white;
+            text-align: center;
+        }
+
+        .contact .section-title {
+            color: white;
+            border-color: white;
+            text-align: center;
+            border-left: none;
+            padding-left: 0;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-button {
+            padding: 1.2rem 3rem;
+            background: white;
+            color: var(--accent);
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+            font-size: 1.3rem;
+            border: 4px solid white;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .contact-button:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 4rem;
+            background: var(--primary);
+            color: var(--secondary);
+            text-align: center;
+            border-top: 5px solid var(--accent);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 8rem 2rem 2rem;
+            }
+
+            .hero::before {
+                font-size: 8rem;
+            }
+
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 3rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .about, .projects, .contact {
+                padding: 4rem 2rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">PORTFOLIO</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>
+                Hello,I'm Maitri
+                <span class="accent-text">Web Developer</span>
+            </h1>
+            <p>
+               Web Development Intern at Prodigy InfoTech building modern, responsive web applications.
+            </p>
+            <div class="skills-preview">
+                <div class="skill-tag">Html</div>
+                <div class="skill-tag">CSS</div>
+                <div class="skill-tag">JavaScript</div>
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">WordPress</div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="image-container">
+                <img src="me.jpeg" alt="Maitri Profile Photo">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-number">01</div>
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="about-text fade-in">
+                <p>
+                   I am currently pursuing a degree in Computer Science and working as a Web Development Intern at Prodigy InfoTech,                    where I design and develop responsive web applications while enhancing my technical skills.
+                </p>
+                <p>
+                    I'm a passionate web developer with a keen eye for detail and a love for creating 
+                    <span class="highlight">beautiful, functional digital products</span>. My journey in 
+                    web development began during my university years when I discovered the perfect intersection 
+                    of creativity and logic.
+                </p>
+                <p>
+                    With expertise spanning front-end and back-end technologies, I specialize in building 
+                    <span class="highlight">scalable web applications</span> that deliver exceptional user 
+                    experiences. I believe in writing clean, maintainable code and staying current with 
+                    emerging technologies.
+                </p>
+                <p>
+                    When I'm not coding, you'll find me contributing to open-source projects, mentoring 
+                    junior developers, or exploring the latest trends in web design and development.
+                </p>
+            </div>
+            <div class="timeline fade-in">
+                <div class="timeline-item">
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="section-number">02</div>
+        <h2 class="section-title">Recent Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-image">TIC-TAC-TOE</div>
+                <div class="project-content">
+                    <h3 class="project-title">Tic-Tac-Toe Game</h3>
+                    <p class="project-description">
+                        An interactive Tic-Tac-Toe web game built using HTML, CSS, and JavaScript. 
+                        It features real-time win detection, draw logic, and a responsive user interface. 
+                        The project demonstrates DOM manipulation, game logic implementation, and clean UI design.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Html</span>
+                        <span class="tech-badge">CSS</span>
+                        <span class="tech-badge">JavaScript</span>
+                    </div>
+                    <a href="#" class="project-link">View Project →</a>
+                </div>
+            </div>
+
+            <div class="project-card fade-in">
+                <div class="project-image">NAIL ART</div>
+                <div class="project-content">
+                    <h3 class="project-title">Nail Art Website</h3>
+                    <p class="project-description">
+                        A responsive business website designed for a nail art studio. 
+                        The website includes service sections, image gallery, pricing details, and a contact form. 
+                        Focused on modern design, user-friendly navigation, and mobile responsiveness.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Html</span>
+                        <span class="tech-badge">CSS</span>
+                        <span class="tech-badge">JavaScript</span>
+                    </div>
+                    <a href="#" class="project-link">View Project →</a>
+                </div>
+            </div>
+
+            <div class="project-card fade-in">
+                <div class="project-image">STOPWATCH</div>
+                <div class="project-content">
+                    <h3 class="project-title">Online StopWatch</h3>
+                    <p class="project-description">
+                       A functional online stopwatch application developed using JavaScript. 
+                       It includes start, pause, and reset functionality with accurate time tracking. 
+                       This project highlights event handling, timing functions, and clean UI structure.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Html</span>
+                        <span class="tech-badge">CSS</span>
+                        <span class="tech-badge">JavaScript</span>
+                    </div>
+                    <a href="#" class="project-link">View Project →</a>
+                </div>
+            </div>
+
+            
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-content">
+            <h2 class="section-title">Let's Work Together</h2>
+            <p>
+                I'm always interested in hearing about new projects and opportunities. 
+                Whether you have a question or just want to say hi, feel free to reach out!
+            </p>
+            <div class="contact-links">
+                <a href="mailto:hello@yourportfolio.com" class="contact-button">Send Email</a>
+                <a href="https://linkedin.com" class="contact-button">LinkedIn</a>
+                <a href="https://github.com" class="contact-button">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Maitri Shivhare. Built with precision & purpose</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
